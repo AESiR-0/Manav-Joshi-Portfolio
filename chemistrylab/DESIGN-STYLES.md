@@ -1,19 +1,45 @@
 # Chemistry Labs — Design Style Library
 
-Source: Instagram reel `DgLfFX8z6cp` ("AI design trends"), absorbed 29 Nov 2026.
-The reel's point: say the real style name when you brief or prompt. Vague words get vague results.
+Named design styles we can pull from for posters, pages, reels and merch.
+Rule zero: **brief and prompt with the style's real name**. "Hand drawn" gets you clip-art; "naïve design" gets you the look.
 
-| Say this | Not this | Best Chemistry Labs use |
-|---|---|---|
-| **Naïve design** | "hand drawn" | Club, Sleepovers, Calendar posters, community pages |
-| **Hyperbloom** | "colorful gradients" | Event night posters, Catalyst, ticket pages, story cards |
-| **Computer-vision / surveillance HUD** | "squares with writing" | Practicals, Build Club, demo-day recaps, "proof" photo grids |
+Sources: Instagram reel `DgLfFX8z6cp` (styles 1–3, broken down in detail) + 2026 trend roundups from Adobe, Vistaprint, Creative Bloq, DesignRush, Bubble, Webflow and Liquid Web (styles 4–22). Compiled 29 Nov 2026.
 
 Our base tokens stay the same: `--paper #fdf8f0`, `--desk #172a12`, `--c-home #3F732B`, Helvetica Now Display, `Schoolbell` hand font, `--ease cubic-bezier(.16,1,.3,1)`.
+The 2026 theme across sources: **a reaction against polished AI output**, back towards texture, imperfection and personality. That suits a community lab.
+
+## Index
+
+Fit: ★★★ use often · ★★ for specific moments · ★ one-off or special
+
+| # | Style | Not this | Fit | Best Chemistry Labs use |
+|---|---|---|---|---|
+| 1 | **Naïve design** | "hand drawn" | ★★★ | Club, Sleepovers, Calendar posters |
+| 2 | **Hyperbloom** | "colorful gradients" | ★★ | Event-night posters, Catalyst, tickets |
+| 3 | **Computer-vision HUD** | "squares with writing" | ★★★ | Build Club / Practicals recaps, photo grids |
+| 4 | **Blueprint** | "technical / grid lines" | ★★★ | Practicals, Build Club, how-it-works pages |
+| 5 | **Scrapbook / designed-by-a-human** | "collage" | ★★★ | Room gallery, recaps, "way of life" pages |
+| 6 | **Risograph / tactile craft** | "printed look" | ★★★ | Merch, printed posters, zines |
+| 7 | **Elemental folk (Indian)** | "ethnic pattern" | ★★★ | Festivals, Haldi, Diwali, home-grown events |
+| 8 | **Neo-brutalism** | "bold boxes" | ★★ | Tools, forms, sign-up pages |
+| 9 | **Cute-alism** | "cartoony" | ★★ | Sleepovers, game night |
+| 10 | **Kidcore** | "colourful kids' stuff" | ★★ | Club for younger members, workshops |
+| 11 | **Type-collage / distorted cut** | "cut-out letters" | ★★ | Announcements, hype posters |
+| 12 | **Punk-grunge zine** | "messy" | ★★ | Catalyst, gigs, open mics |
+| 13 | **Grainy blur** | "soft gradient" | ★★★ | Website backgrounds, story cards |
+| 14 | **Swiss / International Typographic** | "clean" | ★★★ | Base system, schedules, info pages |
+| 15 | **Bento grid** | "tiles" | ★★★ | Home page, offering overviews |
+| 16 | **Resonant stark / maximal minimalism** | "minimal" | ★★ | Big announcements, one-line launches |
+| 17 | **Liquid / experimental type** | "wavy text" | ★★ | Hero headlines, reel intros |
+| 18 | **Frutiger Aero** | "glossy / bubbly" | ★ | Nostalgia nights |
+| 19 | **Dial-up / Y2K web** | "retro internet" | ★ | Game night, theme parties |
+| 20 | **Retrofuturism** | "space / chrome" | ★★ | Hero art (we have `astronaut.jpg`), hackathons |
+| 21 | **Acid graphics / liquid chrome** | "metallic" | ★ | Rave or party nights |
+| 22 | **Future medieval** | "gothic" | ★ | Halloween, one-off drops |
 
 ---
 
-## 1. Naïve design
+## 1. Naïve design ★★★
 
 **Feel:** childlike, playful, deliberately rough drawings sitting on a strict Swiss grid. The contrast is the whole trick: chaos inside order.
 
@@ -38,7 +64,7 @@ Our base tokens stay the same: `--paper #fdf8f0`, `--desk #172a12`, `--c-home #3
 
 ---
 
-## 2. Hyperbloom
+## 2. Hyperbloom ★★
 
 **Feel:** saturated flower and organic shapes blurred into glowing light, with heavy grain on top. Big sharp type frames a soft blurry centre.
 
@@ -67,7 +93,7 @@ Our base tokens stay the same: `--paper #fdf8f0`, `--desk #172a12`, `--c-home #3
 
 ---
 
-## 3. Computer-vision / surveillance HUD
+## 3. Computer-vision / surveillance HUD ★★★
 
 **Feel:** candid street or event photos read by a machine. Bounding boxes, confidence scores, CCTV timestamps, old-OS windows.
 
@@ -99,6 +125,156 @@ Our base tokens stay the same: `--paper #fdf8f0`, `--desk #172a12`, `--c-home #3
 
 ---
 
+## 4. Blueprint ★★★
+
+**Feel:** engineering drawing. White line art on cyan or navy, dimension lines, callouts, handwritten notes. It's literally "lab".
+- **Palette:** blueprint `#1E3A8A` / `#2563EB`, line white `#F0F6FF`, grid `rgba(255,255,255,.15)`, red-pen `#FF3B30` for notes
+- **Type:** mono labels (`FIG. 03 / BUILD CLUB`), condensed sans headline, `Schoolbell` for margin notes
+- **Texture:** fine grid, dashed construction lines, arrows, circled numbers
+```css
+.blueprint { background:#1E3A8A; color:#F0F6FF;
+  background-image:linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:80px 80px,80px 80px,16px 16px,16px 16px; }
+.blueprint .callout { border:1px dashed currentColor; font:500 .75rem ui-monospace,monospace; text-transform:uppercase; }
+```
+**Prompt:** `blueprint style technical drawing, white line art on cobalt blue grid paper, dimension lines and callouts, mono labels, red handwritten annotations`
+
+## 5. Scrapbook / designed-by-a-human ★★★
+
+**Feel:** real photos taped down, polaroids, torn edges, handwriting, stickers. Proof that humans were in the room.
+- **Palette:** our paper `#fdf8f0`, kraft `#C8A97E`, tape `rgba(255,240,180,.7)`, marker black, one accent
+- **Type:** `Schoolbell` captions, Helvetica Now headline, typewriter dates
+- **Layout:** photos rotated ±2–6°, overlapping, tape on corners, doodled arrows
+```css
+.polaroid { background:#fff; padding:10px 10px 36px; box-shadow:0 6px 18px rgba(0,0,0,.18); rotate:var(--r,-3deg); }
+.polaroid::before { content:""; position:absolute; top:-12px; left:50%; width:90px; height:26px; translate:-50% 0; rotate:2deg;
+  background:rgba(255,240,180,.7); }
+```
+**Prompt:** `scrapbook collage of candid event photos, polaroids with washi tape, torn paper edges, handwritten captions, doodled arrows, warm paper background`
+
+## 6. Risograph / tactile craft ★★★
+
+**Feel:** printed, not rendered. Two or three spot colours, slight misregistration, grain, overprint where colours overlap.
+- **Palette:** fluoro pink `#FF48B0`, riso blue `#0078BF`, yellow `#FFE800`, green `#00A95C`, on paper
+- **Type:** chunky grotesque or slab, printed slightly offset
+- **Texture:** halftone dots, ink grain, overprint via `mix-blend-mode:multiply`
+```css
+.riso h1 { color:#0078BF; text-shadow:3px 2px 0 rgba(255,72,176,.85); mix-blend-mode:multiply; }
+.riso img { filter:grayscale(1) contrast(1.3); mix-blend-mode:multiply; }
+```
+**Prompt:** `risograph print, two-colour fluoro pink and blue, slight misregistration, halftone grain, overprint, uncoated paper`
+
+## 7. Elemental folk (Indian) ★★★
+
+**Feel:** traditional marks in a modern layout. For us: Warli figures, Madhubani borders, Gond dot-fill, block-print motifs, set on a clean grid with Helvetica.
+- **Palette:** indigo `#1F2A6B`, madder red `#B3261E`, turmeric `#E8A317`, leaf `#3F732B` (our home green), off-white
+- **Type:** clean sans headline, folk motif as frame or divider, never a fake "ethnic" font
+- **Rule:** use real motifs, credit artists when we commission them
+**Prompt:** `modern poster with Warli folk figures dancing in a circle, clean Swiss grid, Helvetica headline, indigo turmeric and madder red, block print texture`
+
+## 8. Neo-brutalism ★★
+
+**Feel:** flat bright fills, thick black borders, hard offset shadows, buttons that look pressable.
+```css
+.nb-card { background:#F5EE23; border:3px solid #000; border-radius:12px; box-shadow:6px 6px 0 #000; }
+.nb-btn:active { translate:4px 4px; box-shadow:2px 2px 0 #000; }
+```
+**Prompt:** `neo-brutalist UI, flat saturated colour blocks, thick black outlines, hard offset drop shadows, bold grotesque type`
+
+## 9. Cute-alism ★★
+
+**Feel:** brutalist structure with candy-coloured cartoon characters, googly eyes, blobs, stickers. Chaotic and charming.
+- **Palette:** bubblegum `#FF8FCF`, lilac `#A78BFA` (our Sleepovers colour), mint `#8DF0C8`, butter `#FFE58A`, black outlines
+
+**Prompt:** `cute-alism poster, brutalist grid with candy-coloured cartoon blob characters, thick black outlines, stickers, playful chaos`
+
+## 10. Kidcore ★★
+
+**Feel:** primary colours, crayon, stickers, smiley faces, alphabet blocks, rainbow. Louder and more nostalgic than naïve design.
+**Prompt:** `kidcore design, primary rainbow colours, crayon scribbles, smiley stickers, alphabet blocks, 90s kids' TV energy`
+
+## 11. Type-collage / distorted cut ★★
+
+**Feel:** letters cut from different sources, ransom-note mix, torn strips, stretched and sliced type.
+**Prompt:** `type collage poster, ransom-note letters cut from magazines, torn paper strips, sliced and stretched headline, high contrast`
+
+## 12. Punk-grunge zine ★★
+
+**Feel:** photocopy, xerox noise, staples, hand-lettered marker, black and white with one loud spot colour.
+```css
+.zine img { filter:grayscale(1) contrast(1.8) brightness(1.1); }
+```
+**Prompt:** `punk zine flyer, xerox photocopy texture, black and white with one neon red accent, hand-lettered marker headline, staples and tape`
+
+## 13. Grainy blur ★★★
+
+**Feel:** calm version of Hyperbloom. 2–3 soft colour fields, heavy blur, fine grain. Great as a background behind sharp type.
+- **For us:** home green `#3F732B` + `#79BD59` + paper. Reuse the `.bloom` recipe with these colours, `blur(80px)`, grain opacity `.25`.
+
+**Prompt:** `soft grainy blurred gradient background, green and cream, fine film grain, minimal, calm`
+
+## 14. Swiss / International Typographic ★★★
+
+**Feel:** strict grid, flush-left, huge sans, numbers as design, almost no ornament. Our default system already. Treat this as the base layer under the other styles.
+- **Type:** Helvetica Now, tight tracking on display (`-.04em`), big size contrast (10:1)
+
+**Prompt:** `Swiss international typographic style poster, strict grid, flush-left Helvetica, oversized numerals, red black and white`
+
+## 15. Bento grid ★★★
+
+**Feel:** mixed-size rounded tiles, each one an idea (photo, stat, quote, CTA).
+```css
+.bento { display:grid; gap:12px; grid-template-columns:repeat(4,1fr); grid-auto-rows:180px; }
+.bento > * { border-radius:var(--r-md); overflow:hidden; background:rgba(253,248,240,.06); }
+.bento .wide { grid-column:span 2; } .bento .tall { grid-row:span 2; }
+@media (max-width:640px){ .bento { grid-template-columns:1fr 1fr; } }
+```
+
+## 16. Resonant stark / maximal minimalism ★★
+
+**Feel:** one giant element and a lot of empty space. Minimal, but with feeling. Pantone 2026 is "Cloud Dancer", a soft white, which suits this.
+**Prompt:** `stark minimal poster, single oversized word, vast soft white space, one small detail line, emotional and quiet`
+
+## 17. Liquid / experimental type ★★
+
+**Feel:** type that stretches, melts, morphs. Use variable-font axes or SVG filters.
+```css
+.liquid { filter:url(#goo); } /* feTurbulence + feDisplacementMap; animate baseFrequency subtly */
+```
+**Prompt:** `liquid experimental typography, melting stretched letters, chrome or flat black, dynamic motion`
+
+## 18. Frutiger Aero ★
+
+**Feel:** 2006 optimism. Glossy glass, bubbles, water, blue sky, green grass, aurora swooshes.
+```css
+.aero { background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.15) 50%,rgba(255,255,255,.35));
+  border:1px solid rgba(255,255,255,.8); border-radius:20px; backdrop-filter:blur(12px); box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(0,80,160,.25); }
+```
+**Prompt:** `Frutiger Aero aesthetic, glossy glass bubbles, clear water, blue sky and green grass, aurora swooshes, mid-2000s optimism`
+
+## 19. Dial-up / Y2K web ★
+
+**Feel:** late-90s web chaos for Gen Z. Gothic or pixel fonts, marquee, under-construction GIFs, candy gradients, visitor counters.
+**Prompt:** `Y2K dial-up web page, gothic and pixel fonts, candy gradients, under construction GIFs, visitor counter, chaotic layout`
+
+## 20. Retrofuturism ★★
+
+**Feel:** past visions of the future. Chrome, neon, space-age curves, astronauts, pixel art.
+**Prompt:** `retrofuturist poster, 1970s space-age illustration, astronaut, chrome lettering, neon accents, airbrushed gradients`
+
+## 21. Acid graphics / liquid chrome ★
+
+**Feel:** rave flyer. Liquid metal type, wireframe 3D, tribal shapes, acid green and black.
+**Prompt:** `acid graphics rave poster, liquid chrome 3D type, wireframe grid, acid green on black, tribal vector shapes`
+
+## 22. Future medieval ★
+
+**Feel:** blackletter, illuminated-manuscript borders, heraldry, mixed with chrome or digital gloss.
+**Prompt:** `future medieval design, blackletter headline, illuminated manuscript border, heraldic emblem, chrome and gold, modern grid`
+
+---
+
 ## Reel's own overlay style (for our Reels)
 
 - Small white bold grotesque kicker on top ("AI design trends")
@@ -112,3 +288,14 @@ Our base tokens stay the same: `--paper #fdf8f0`, `--desk #172a12`, `--c-home #3
 1. One style per surface. Don't mix Hyperbloom and HUD on one page.
 2. Base tokens (paper, desk, Helvetica Now) carry the brand. The style is the costume.
 3. Respect `prefers-reduced-motion`: stop the bloom breathing, doodle drawing and box snapping.
+4. Pair any style with a Chemistry Labs offering's accent (`--c-club`, `--c-catalyst`, `--c-sleepovers`, `--c-calendar`) so it still reads as us.
+
+## Sources (styles 4–22)
+- https://www.creativebloq.com/design/graphic-design/texture-warmth-and-tactile-rebellion-the-big-graphic-design-trends-for-2026
+- https://www.vistaprint.com/hub/graphic-design-trends
+- https://www.adobe.com/express/learn/blog/graphic-design-trends-2026
+- https://www.designrush.com/trends/state-of-design
+- https://bubble.io/blog/web-design-trends/
+- https://webflow.com/blog/web-design-trends-2026
+- https://www.liquidweb.com/blog/website-aesthetics/
+- https://digitalsynopsis.com/design/graphic-design-trends-2026/
