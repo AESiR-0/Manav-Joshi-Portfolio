@@ -54,3 +54,16 @@ Slides 2–9 were captured below. Slides 1 and 10 weren't shared, so this list m
 4. **Swipe cues help:** "SWIPE →", a little arrow, a "1/7" count, or a line that cuts off mid-sentence.
 5. **Formats can be mixed:** a magazine cover for slide 1 followed by minimal-text inner slides, or cutouts on a split screen.
 6. **Ignore the counts if they're stale.** Likes in the post (e.g. 788k on text-on-photo) show that each format *can* go viral. They don't rank the formats.
+
+---
+
+## Taste rules (Manav's direct feedback — non-negotiable)
+
+These are the things that make a carousel look AI-made. Never do them.
+
+- **No typewriter/mono small-caps labels.** Kickers like "PATRICK COLLISON, WORD FOR WORD", "THE INTERVIEW", "PROFILE · P.2" are an AI tell.
+- **No headers or footers by default.** Use one only when it does a job the reader needs (e.g. a real page count in a long guide). Never decorative.
+- **No image credits on slides.** Credits go in the caption if at all.
+- **No "Q." / "A." glyph systems or label scaffolding.** Let type do the work. Two voices = two type styles (e.g. italic serif for the person asking, plain grotesk for the answer).
+- **Archive photos only when they earn it, and never as small framed rectangles with captions.** One strong full-bleed image beats five thumbnails. If an old photo has a stamp or mark baked in, clean it rather than crop around it badly.
+- **Design like the top 0.1%:** few elements, huge scale contrast, generous empty space, one accent colour, vary composition slide to slide (colour of page, size of question vs answer), and say anything necessary (like "answers are word for word") once, in prose, instead of on every slide.
