@@ -73,7 +73,14 @@
   /* A Sunday that costs something other than the usual. Only the exceptions
      live here; a Sunday not listed charges the usual fee. */
   var PRICE_BY_SUNDAY = {
-    '2026-10-18': 1999
+    '2026-10-18': 1999,
+    '2026-12-20': 25
+  };
+
+  /* The money a listed price is in, when it is not rupees. Vancouver is
+     priced in dollars. A Sunday not listed here is in rupees. */
+  var CURRENCY_BY_SUNDAY = {
+    '2026-12-20': '$'
   };
 
   var SHOWN_BY_SUNDAY = {};
@@ -87,8 +94,19 @@
     closedAt: function (iso) {
       return CLOSED_BY_SUNDAY[String(iso || '').slice(0, 10)] || '';
     },
+    /* Rupees only. Pages that print a rupee sign or charge by UPI read this,
+       so a Sunday priced in another currency reads 0 here and they fall back
+       to their usual price instead of charging 25 rupees. */
     priceAt: function (iso) {
+      var d = String(iso || '').slice(0, 10);
+      return CURRENCY_BY_SUNDAY[d] ? 0 : PRICE_BY_SUNDAY[d] || 0;
+    },
+    /* Any currency. Read it with currencyAt() for the sign to print. */
+    feeAt: function (iso) {
       return PRICE_BY_SUNDAY[String(iso || '').slice(0, 10)] || 0;
+    },
+    currencyAt: function (iso) {
+      return CURRENCY_BY_SUNDAY[String(iso || '').slice(0, 10)] || '\u20b9';
     },
     at: function (iso) {
       var d = String(iso || '').slice(0, 10);
