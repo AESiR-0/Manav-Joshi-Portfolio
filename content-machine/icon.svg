@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A45"/><stop offset="1" stop-color="#F0441C"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a52"/><stop offset="1" stop-color="#1b1b1f"/></linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e4ea"/></linearGradient>
+<linearGradient id="tick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ee08a"/><stop offset="1" stop-color="#16a34a"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#7a1c00" flood-opacity=".35"/></filter>
+</defs>
+<rect width="512" height="512" rx="114" fill="url(#bg)"/>
+<g filter="url(#sh)">
+  <rect x="104" y="236" width="304" height="176" rx="30" fill="url(#body)"/>
+  <rect x="124" y="252" width="264" height="10" rx="5" fill="#fff" opacity=".12"/>
+  <clipPath id="c1"><rect x="104" y="196" width="304" height="52" rx="14"/></clipPath><g clip-path="url(#c1)"><rect x="104" y="196" width="304" height="52" fill="url(#white)"/><polygon points="70,196 98,196 76,248 48,248" fill="#202024"/><polygon points="126,196 154,196 132,248 104,248" fill="#202024"/><polygon points="182,196 210,196 188,248 160,248" fill="#202024"/><polygon points="238,196 266,196 244,248 216,248" fill="#202024"/><polygon points="294,196 322,196 300,248 272,248" fill="#202024"/><polygon points="350,196 378,196 356,248 328,248" fill="#202024"/><polygon points="406,196 434,196 412,248 384,248" fill="#202024"/><polygon points="462,196 490,196 468,248 440,248" fill="#202024"/><rect x="104" y="196" width="304" height="26.0" fill="#fff" opacity=".18"/></g>
+  <g transform="rotate(-16 116 196)"><clipPath id="c2"><rect x="104" y="136" width="304" height="52" rx="14"/></clipPath><g clip-path="url(#c2)"><rect x="104" y="136" width="304" height="52" fill="url(#white)"/><polygon points="70,136 98,136 76,188 48,188" fill="#202024"/><polygon points="126,136 154,136 132,188 104,188" fill="#202024"/><polygon points="182,136 210,136 188,188 160,188" fill="#202024"/><polygon points="238,136 266,136 244,188 216,188" fill="#202024"/><polygon points="294,136 322,136 300,188 272,188" fill="#202024"/><polygon points="350,136 378,136 356,188 328,188" fill="#202024"/><polygon points="406,136 434,136 412,188 384,188" fill="#202024"/><polygon points="462,136 490,136 468,188 440,188" fill="#202024"/><rect x="104" y="136" width="304" height="26.0" fill="#fff" opacity=".18"/></g></g>
+  <circle cx="122" cy="196" r="13" fill="#c9c9d1" stroke="#202024" stroke-width="5"/>
+</g>
+</svg>

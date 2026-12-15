@@ -8,6 +8,7 @@ Disallow: /templates/
 Disallow: /pager/
 Disallow: /seat/
 Disallow: /roast/
+Disallow: /content-machine/
 Disallow: /smbc/_preview-rhythm.html
 Disallow: /smbc/draft-v1-morning-build.html
 Disallow: /smbc/draft-v2.html
