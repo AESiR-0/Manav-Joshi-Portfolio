@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sunday Morning Build Club — debrief</title>
-  <meta name="description" content="Take 60 seconds to share your honest thoughts.">
+  <title>Sunday Morning Build Club — tell us about you</title>
+  <meta name="description" content="So we can make you meet people you'll have chemistry with.">
   <meta name="theme-color" content="#f3efe4">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg">
@@ -276,8 +276,8 @@
 <header class="masthead">
   <p class="wordmark"><a href="/smbc/">Sunday Morning Build Club</a></p>
   <p class="eyebrow" id="eyebrow">debrief</p>
-  <h1>How was your Sunday?</h1>
-  <p class="masthead-sub">Take 60 seconds to share your honest thoughts.</p>
+  <h1>Tell us about you</h1>
+  <p class="masthead-sub">So we can make you meet people you'll have chemistry with.</p>
 </header>
 
 <main>
@@ -286,62 +286,68 @@
   <form id="fbForm" novalidate>
     <div class="panel">
 
-      <!-- ═══ step 1 ═══ -->
+      <!-- ═══ step 1: the card (13 Dec 2026: joining the community is the purpose) ═══ -->
       <div class="step on" id="step1">
-        <p class="tag">[ THE READINGS ]<span class="done" id="readDone">&#10003;</span></p>
+        <p class="tag">[ ABOUT YOU ]</p>
+
+        <div class="field" style="margin-top:0">
+          <label for="does">What do you do?</label>
+          <input id="does" type="text" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="comeFor">What should someone come to you for?</label>
+          <input id="comeFor" type="text" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="helpWith">What can someone help you with?</label>
+          <input id="helpWith" type="text" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label>What do you do when you're not working? <small>Pick up to three</small></label>
+          <div class="chips" id="offChips">
+            <label class="chip"><input type="checkbox" value="Games"><span>Games</span></label>
+            <label class="chip"><input type="checkbox" value="Sport"><span>Sport</span></label>
+            <label class="chip"><input type="checkbox" value="Fitness"><span>Fitness</span></label>
+            <label class="chip"><input type="checkbox" value="Travel"><span>Travel</span></label>
+            <label class="chip"><input type="checkbox" value="Shows and festivals"><span>Shows and festivals</span></label>
+            <label class="chip"><input type="checkbox" value="Food and nights out"><span>Food and nights out</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Would you like to be invited to plans with other members?</label>
+          <div class="chips" id="plansChips">
+            <label class="chip"><input type="radio" name="plans" value="yes"><span>Yes</span></label>
+            <label class="chip"><input type="radio" name="plans" value="no"><span>No</span></label>
+          </div>
+        </div>
+
+        <div class="field" id="whenField" hidden>
+          <label>When should we invite you?</label>
+          <div class="chips" id="whenChips">
+            <label class="chip"><input type="checkbox" value="weekday evenings"><span>weekday evenings</span></label>
+            <label class="chip"><input type="checkbox" value="weekend mornings"><span>weekend mornings</span></label>
+            <label class="chip"><input type="checkbox" value="weekend evenings"><span>weekend evenings</span></label>
+          </div>
+        </div>
+
+        <button type="button" class="cta" id="toStep2">[ Next ]</button>
+      </div>
+
+      <!-- ═══ step 2: your Sunday, then sign off ═══ -->
+      <div class="step" id="step2">
+        <p class="tag">[ YOUR SUNDAY ]<span class="done" id="readDone">&#10003;</span></p>
         <p class="scale-hint">Tap one number on each row.</p>
         <div id="ratings"></div>
 
-        <hr class="rule">
-
-        <div class="field" style="margin-top:0">
+        <div class="field">
           <label for="oneline">One line to sum up your experience</label>
           <input id="oneline" type="text" autocomplete="off">
         </div>
-
-        <p class="field-err" id="err1" role="alert" hidden></p>
-        <button type="button" class="cta" id="toStep2">[ Next ]</button>
         <p class="micro">No sugarcoating. That's how the next Sunday gets better.</p>
-      </div>
-
-      <!-- ═══ step 2 ═══ -->
-      <div class="step" id="step2">
-      <p class="tag">[ FIELD NOTES ]</p>
-
-      <div class="field">
-        <label>What did you leave with?</label>
-        <div class="chips" id="leftChips">
-          <label class="chip"><input type="checkbox" value="clarity"><span>clarity</span></label>
-          <label class="chip"><input type="checkbox" value="action plan"><span>action plan</span></label>
-          <label class="chip"><input type="checkbox" value="potential collaboration"><span>collaboration</span></label>
-          <label class="chip"><input type="checkbox" value="a new friend"><span>a new friend</span></label>
-          <label class="chip"><input type="checkbox" value="__other" id="leftOtherToggle"><span>something else</span></label>
-          <label class="chip"><input type="checkbox" value="none"><span>none</span></label>
-        </div>
-        <input class="chip-other" id="leftOther" type="text" placeholder="say it your way" hidden>
-      </div>
-
-      <div class="field">
-        <label>What worked best?</label>
-        <div class="chips" id="bestChips">
-          <label class="chip"><input type="checkbox" value="the process"><span>the process</span></label>
-          <label class="chip"><input type="checkbox" value="the people"><span>the people</span></label>
-          <label class="chip"><input type="checkbox" value="the space and vibe"><span>the space and vibe</span></label>
-          <label class="chip"><input type="checkbox" value="__other" id="bestOtherToggle"><span>something else</span></label>
-        </div>
-        <input class="chip-other" id="bestOther" type="text" placeholder="say it your way" hidden>
-      </div>
-
-      <div class="field">
-        <label>What could be better?</label>
-        <div class="chips" id="betterChips">
-          <label class="chip"><input type="checkbox" value="the process"><span>the process</span></label>
-          <label class="chip"><input type="checkbox" value="the people"><span>the people</span></label>
-          <label class="chip"><input type="checkbox" value="the space and vibe"><span>the space and vibe</span></label>
-          <label class="chip"><input type="checkbox" value="__other" id="betterOtherToggle"><span>something else</span></label>
-        </div>
-        <input class="chip-other" id="betterOther" type="text" placeholder="say it your way" hidden>
-      </div>
 
       <hr class="rule">
 
@@ -371,9 +377,15 @@
 
     <div class="panel" id="thanks" hidden tabindex="-1">
       <span class="stamp">[ FILED ]</span>
-      <p>Thank you for sharing your thoughts. You just helped us get closer to make the best accelerator out there &#9728;&#65039;</p>
+      <p>Thank you &#10024;</p>
+      <div id="reactWrap" hidden>
+        <p>You can now discover community members or start a reaction.</p>
+        <a class="cta" id="openReactions" href="#">chemistrylabs.in/reactions</a>
+      </div>
       <div id="joinWrap" hidden>
+        <p>Or just be a part of one.</p>
         <a class="cta" id="joinCommunity" href="#" target="_blank" rel="noopener">Join our WhatsApp community</a>
+        <p class="micro">Reactions hosted by other community members show up here.</p>
       </div>
     </div>
   </form>
@@ -395,6 +407,10 @@ const CRM_ENDPOINT = 'https://smbc-crm2.manavjoshi01.workers.dev/api/feedback';
    It appears on the thank-you screen the moment feedback is sent.
    Leave it blank and the join block hides itself. */
 const COMMUNITY_URL = 'https://chat.whatsapp.com/DTMSCINfd09F5gMjuxipZ1';
+/* REACTIONS_URL — the members page: search members, or start a reaction
+   (his call, 13 Dec 2026). Blank hides the block. It must be live before this
+   page ships, or the first thing a new member taps is a dead link. */
+const REACTIONS_URL = 'https://chemistrylabs.in/reactions/';
 const $ = id => document.getElementById(id);
 
 addEventListener('scroll', () => {
@@ -409,7 +425,7 @@ lastSunday.setDate(now.getDate() - now.getDay());
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const pad = n => (n < 10 ? '0' : '') + n;
 const editionISO = lastSunday.getFullYear() + '-' + pad(lastSunday.getMonth() + 1) + '-' + pad(lastSunday.getDate());
-$('eyebrow').textContent = 'debrief · ' + MONTHS[lastSunday.getMonth()] + ' ' + lastSunday.getDate();
+$('eyebrow').textContent = MONTHS[lastSunday.getMonth()] + ' ' + lastSunday.getDate();
 
 /* ── the 4 rating rows ── */
 const PARAMS = [
@@ -468,9 +484,16 @@ function wireChipOther(toggleId, otherId) {
     if (toggle.checked) other.focus(); else other.value = '';
   });
 }
-wireChipOther('leftOtherToggle', 'leftOther');
-wireChipOther('bestOtherToggle', 'bestOther');
-wireChipOther('betterOtherToggle', 'betterOther');
+/* Up to three: a fourth tap is undone, quietly — the label already says three. */
+document.querySelectorAll('#offChips input').forEach(i => i.addEventListener('change', () => {
+  if (i.checked && document.querySelectorAll('#offChips input:checked').length > 3) i.checked = false;
+}));
+/* "When" only matters after a yes. */
+document.querySelectorAll('#plansChips input').forEach(i => i.addEventListener('change', () => {
+  const yes = document.querySelector('#plansChips input:checked')?.value === 'yes';
+  $('whenField').hidden = !yes;
+  if (!yes) document.querySelectorAll('#whenChips input').forEach(w => { w.checked = false; });
+}));
 function collectChips(chipsId, otherToggleId, otherId) {
   const picked = [...document.querySelectorAll('#' + chipsId + ' input:checked')]
     .map(i => i.value).filter(v => v !== '__other');
@@ -501,43 +524,42 @@ function showStep(n) {
   document.querySelector('.masthead').classList.toggle('compact', n === 2);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-$('toStep2').addEventListener('click', () => {
-  const err1 = $('err1');
-  const missing = PARAMS.filter(p => !rated(p.k));
-  if (missing.length) {
-    missing.forEach(p => ratingsWrap.querySelector('.rate[data-k="' + p.k + '"]').classList.add('rate-err'));
-    err1.textContent = 'Rate all four first — one tap each, that’s it.'; err1.hidden = false;
-    return;
-  }
-  err1.hidden = true;
-  showStep(2);
-});
+$('toStep2').addEventListener('click', () => showStep(2));
 $('toStep1').addEventListener('click', () => showStep(1));
 
 /* ── the community link waits inside the (hidden) thank-you panel ── */
 if (COMMUNITY_URL) { $('joinCommunity').href = COMMUNITY_URL; $('joinWrap').hidden = false; }
+if (REACTIONS_URL) { $('openReactions').href = REACTIONS_URL; $('reactWrap').hidden = false; }
 
 $('fbForm').addEventListener('submit', e => {
   e.preventDefault();
   const err = $('err');
   const missing = PARAMS.filter(p => !rated(p.k));
-  if (missing.length) { showStep(1); $('err1').textContent = 'Rate all four first — one tap each, that’s it.'; $('err1').hidden = false; return; }
+  if (missing.length) {
+    missing.forEach(p => ratingsWrap.querySelector('.rate[data-k="' + p.k + '"]').classList.add('rate-err'));
+    err.textContent = 'Rate all four first — one tap each, that’s it.'; err.hidden = false; return;
+  }
   const digits = $('phone').value.replace(/\D/g, '');
   if (digits.length !== 10) { err.textContent = 'We need your 10-digit WhatsApp number.'; err.hidden = false; $('phone').focus(); return; }
   err.hidden = true;
 
-  const left    = collectChips('leftChips', 'leftOtherToggle', 'leftOther');
-  const best    = collectChips('bestChips', 'bestOtherToggle', 'bestOther');
-  const better  = collectChips('betterChips', 'betterOtherToggle', 'betterOther');
+  const does     = $('does').value.trim();
+  const come_for = $('comeFor').value.trim();
+  const help_with = $('helpWith').value.trim();
+  const off      = collectChips('offChips');
+  const plans    = document.querySelector('#plansChips input:checked')?.value || '';
+  const when     = plans === 'yes' ? collectChips('whenChips') : '';
   const oneline = $('oneline').value.trim();
   const name    = $('name').value.trim();
 
   const bundle = 'smbc-feedback · edition ' + editionISO
     + (name ? ' | ' + name : '')
     + ' | process ' + ratings.process + '/10, people ' + ratings.people + '/10, space and vibe ' + ratings.vibe + '/10, recommend ' + ratings.recommend + '/10'
-    + (left ? ' | left with: ' + left : '')
-    + (best ? ' | best: ' + best : '')
-    + (better ? ' | better: ' + better : '')
+    + (does ? ' | does: ' + does : '')
+    + (come_for ? ' | come to them for: ' + come_for : '')
+    + (help_with ? ' | can be helped with: ' + help_with : '')
+    + (off ? ' | off work: ' + off : '')
+    + (plans ? ' | plan invites: ' + plans + (when ? ' (' + when + ')' : '') : '')
     + (oneline ? ' | "' + oneline + '"' : '');
 
   postRow({
@@ -546,7 +568,7 @@ $('fbForm').addEventListener('submit', e => {
     name,
     phone: '+91' + digits,
     process: ratings.process, people: ratings.people, vibe: ratings.vibe, recommend: ratings.recommend,
-    left_with: left, best, better, oneline,
+    oneline, does, come_for, help_with, off, plans, when,
     why: bundle,
   });
 

@@ -1,43 +1,93 @@
-# How to give me the videos
+# How to add or swap a video
 
-Each category page has **one hero video** (top) and a **"Some more work"** row of
-**three highlight circles** below "Why me" — tap a circle and the clips play one
-after another, Instagram-story style, in the site's own player. All self-hosted, so
-no Drive/Instagram/YouTube chrome — it feels native.
+There is no build step. You edit the page file directly and save. That is the whole process.
 
-## Drop one folder per category
-
-Make these folders in **`~/Downloads/Hosting/host-videos/`**, each with a **hero +
-3 clips**, as `.mp4` (download reels while logged in — I can't pull them anonymously):
+The four pages that have videos:
 
 ```
-host-videos/
-  Weddings/    hero-varmala.mp4   sangeet-games.mp4   haldi-fun.mp4   couple-entry.mp4
-  Concerts/    hero-gotilo.mp4    abhivyakti.mp4      three-shows.mp4  crowd-20k.mp4
-  Corporate/   hero-auction.mp4   toyota.mp4          award-show.mp4   product-launch.mp4
-  Shows/       hero.mp4           shu-plan.mp4        champion-stuff.mp4  interview.mp4
-  Private/     hero.mp4           game-night.mp4      qna.mp4          intimate.mp4
+host/weddings.html
+host/corporate.html
+host/concerts.html
+host/shows.html
 ```
 
-Two rules only:
-- the file with **"hero"** in its name becomes the hero video;
-- the **filename becomes the circle label**, prettified — `sangeet-games.mp4` → "Sangeet Games". So name them how you want them to read (keep to ~1–2 words).
+(`host/private.html` has no video yet.)
 
-Orientation (portrait vs landscape) is detected automatically. You don't have to do
-all five at once — drop whatever's ready; the rest stay as they are.
+Each page has **one hero video** at the top, and a **row of rectangular video cards**
+below it. Tapping a card opens the story-style player.
 
-## Then two commands
+Most clips are YouTube. A few are self-hosted `.mp4` files in `assets/video/`.
+
+## Ignore the tools/ folder
+
+`tools/process_videos.py` and `tools/gen_host_pages.py` still exist, but they are dead.
+They were written in July and the pages have been hand-edited many times since.
+**Running `gen_host_pages.py` would wipe your current pages.** Don't run either one.
+
+## Swap the hero video
+
+1. Open the page.
+2. Search for `class="hv-`.
+3. You'll find one line — a YouTube iframe inside either `hv-vert` (tall clip) or `hv-land` (wide clip).
+4. Replace the video ID in the iframe URL with the new one.
+5. If the new clip's shape changed, change `hv-vert` to `hv-land` (or the other way round).
+
+The video ID is the bit after `/embed/` and before the `?`.
+In `youtube.com/watch?v=tgPvrbvz-AU`, the ID is `tgPvrbvz-AU`.
+
+## Swap a card's video
+
+1. Search the page for `const HL=` — it's near the bottom.
+2. It's one line, a list of clips, in the same left-to-right order as the cards.
+3. Change the `yt` value to the new video ID, and the `label` to the new caption.
+4. Add `"orient": "portrait"` if the clip is tall. Leave it out if it's wide.
+
+One entry looks like this:
 
 ```
-python3 tools/process_videos.py      # compresses, makes posters, writes the manifest
-python3 tools/gen_host_pages.py       # rebuilds the pages
+{"yt": "ltkBIOz7mfc", "label": "NRI Beach Wedding", "orient": "portrait"}
 ```
 
-That's it — heroes and highlight circles populate from whatever folders you dropped.
+A self-hosted file looks like this instead:
 
-## Getting it onto the live site
+```
+{"src": "../assets/video/concerts-h3.mp4", "label": "Gotilo, 10k Voices"}
+```
 
-Videos are large, so they can't just be pasted. Once the files are processed, tell me
-and we'll push `assets/video/` + the rebuilt `host/` pages to your GitHub repo
-(you log into GitHub in Chrome; I'll drive the upload). Say the word when the
-folders are ready.
+Then update the card itself — search for `class="hl"` and find the matching card.
+Change the `aria-label`, the `hl-name` text, and the thumbnail `img src`.
+
+## Get the card thumbnail
+
+Every card shows a jpg from `assets/video/`.
+
+For a YouTube clip, download the thumbnail from:
+
+```
+https://i.ytimg.com/vi/VIDEOID/maxresdefault.jpg
+```
+
+If that 404s, use `sddefault.jpg` instead.
+
+Save it into `assets/video/` and point the card's `img src` at it.
+
+## Add a new card
+
+1. Add a new entry to the end of the `const HL=[...]` list.
+2. Copy the last `class="hl"` card line and paste it below itself.
+3. On the new copy, bump `data-hl` to the next number — the list starts at 0, so the fourth card is `data-hl="3"`.
+4. Update its `aria-label`, `hl-name` and `img src`.
+
+`data-hl` must match the position in the `HL` list, or the wrong clip opens.
+
+## Adding a self-hosted mp4
+
+Only do this if the clip isn't going on YouTube. Video files are large and bloat the repo.
+
+1. Put the `.mp4` in `assets/video/`.
+2. Use `{"src": "../assets/video/yourfile.mp4", "label": "..."}` in the `HL` list.
+3. Still make a jpg thumbnail for the card.
+
+## Going live
+
+Save the file, then push to GitHub. The site updates itself from the repo.
