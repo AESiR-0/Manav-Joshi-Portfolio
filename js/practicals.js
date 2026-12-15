@@ -17,7 +17,7 @@
   root.CHEM_PRACTICALS = [
     {
       id: 'content',
-      name: 'Content Lab',
+      name: 'Founder Content Practical',
       topic: 'Content for founders',
       outcome: 'Nobody goes home till you have a piece of content.',
       date: '2026-11-14',
@@ -25,8 +25,8 @@
       city: 'Ahmedabad',
       href: 'https://manavjoshi.com/contentlab/'
     },
-    { id: 'gtm', name: 'Go-to-market', topic: 'Go-to-market', date: null },
-    { id: 'capital', name: 'Raising capital', topic: 'Raising capital', date: null },
-    { id: 'app', name: 'Building an app', topic: 'Building an app', date: null }
+    { id: 'gtm', name: 'Go-to-market Practical', topic: 'Go-to-market', date: null },
+    { id: 'capital', name: 'Raising Capital Practical', topic: 'Raising capital', date: null },
+    { id: 'app', name: 'Vibe Coding Practical', topic: 'Building an app', date: null }
   ];
 })(window);
