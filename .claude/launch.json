@@ -4,7 +4,7 @@
     {
       "name": "site",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["/Users/manav/manavjoshi.com/serve.js"],
+      "runtimeArgs": ["serve.js"],
       "port": 4322
     }
   ]
